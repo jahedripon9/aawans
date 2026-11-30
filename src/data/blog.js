@@ -1,8 +1,8 @@
 export const blogContent = {
   eyebrow: "Legal insights",
-  title: "Perspectives, shared only when verified.",
+  title: "Latest Blog Post",
   introduction:
-    "No approved article titles, authors, publication dates, or destinations have been supplied. The card below is a clearly marked draft placeholder and is not a published article.",
+    "No approved article titles, authors, publication dates, or destinations have been supplied. The cards below are clearly marked draft placeholders and are not published articles.",
   publicationStatus: "draft",
   approvalNote:
     "All blog content is draft pending lawyer review. No published article, author, date, legal citation, court decision, legal advice, external URL, or copyrighted article text is claimed.",
@@ -20,6 +20,9 @@ export const blogContent = {
     date: "Published",
     author: "Author",
     readMore: "Read more",
+    emptySlotTitle: "Article slot pending approval",
+    emptySlotDescription:
+      "Reserved for an approved article. No article is claimed.",
   },
   articles: [
     {

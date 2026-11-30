@@ -73,12 +73,12 @@ Only `public/assets/images/brand/favicon-placeholder.svg` and `og-image-placehol
 
 | Component | File | Responsibility |
 |---|---|---|
-| `App` | `src/App.jsx` | Renders Navbar, Hero, About, Why Choose Us, Practice Areas, Attorney Profiles, Popular Cases, Testimonials, Newsletter, Blog, then Footer in that order. |
+| `App` | `src/App.jsx` | Renders Navbar, Hero, Why Choose Us, About, Practice Areas, Attorney Profiles, Popular Cases, Testimonials, Newsletter, Blog, then Footer in that order. |
 | `Navbar` | `src/components/layout/Navbar.jsx` | Sticky brand area, planned-section links, desktop CTA, active-link state, and mobile trigger. |
 | `MobileMenu` | `src/components/layout/MobileMenu.jsx` | Animated accessible drawer, focus trap, Escape handling, scroll lock, link dismissal, and mobile CTA. |
 | `Hero` | `src/sections/Hero.jsx` | Two-column editorial hero, responsive CTAs, decorative background, and image-ready visual placeholder. |
 | `About` | `src/sections/About.jsx` | Two-column About section with an image-ready portrait frame, clearly marked placeholder copy, pending-detail highlights, and a documented placeholder CTA. |
-| `WhyChooseUs` | `src/sections/WhyChooseUs.jsx` | Responsive 1/2/3-column feature grid with staggered Motion cards, Lucide icons, and non-misleading service-value placeholders. |
+| `WhyChooseUs` | `src/sections/WhyChooseUs.jsx` | Compact white three-feature strip with icon-left/text-right columns, the three supplied remote PNG icons with Lucide fallbacks, staggered Motion reveal, and neutral proposed copy. |
 | `PracticeAreas` | `src/sections/PracticeAreas.jsx` | Responsive 1/2/3-column draft service grid with stable card IDs, visible draft status, Lucide icons, and staggered Motion reveal. |
 | `AttorneyProfiles` | `src/sections/AttorneyProfiles.jsx` | Attorney profile section with a data-driven 1/2/3-column grid, balanced single-profile layout, draft disclosure, image-ready portrait frame, and staggered Motion reveal. |
 | `PopularCases` | `src/sections/PopularCases.jsx` | Popular Cases section with a data-driven 1/2/3-column grid, balanced single-case layout, confidentiality note, draft disclosure, image-ready case visual, approved-only metadata rendering, and staggered Motion reveal. |
@@ -95,7 +95,7 @@ Only `public/assets/images/brand/favicon-placeholder.svg` and `og-image-placehol
 | `src/data/navigation.js` | `brand`, `navigationItems`, `navigationCta` | All planned section anchors are centralized. CTA is a documented placeholder that scrolls to the Footer `id="contact"` until verified contact details are supplied. |
 | `src/data/hero.js` | `heroContent` | Temporary hero copy, CTA labels, accessibility note, and visual placeholder metadata. No invented qualifications or statistics. |
 | `src/data/about.js` | `aboutContent` | Temporary About narrative, pending-detail highlights, documented placeholder CTA, and image-ready visual metadata. No invented firm history or credentials. |
-| `src/data/whyChooseUs.js` | `whyChooseUsContent` | General service-value feature copy and Lucide icon names. No invented experience, awards, memberships, outcomes, counts, or success rates. |
+| `src/data/whyChooseUs.js` | `whyChooseUsContent` | Three exact feature titles/descriptions, supplied remote icon URLs, decorative alt handling, and Lucide fallback names. Copy is explicitly neutral and pending lawyer review; no invented experience, awards, memberships, outcomes, counts, or success rates. |
 | `src/data/practiceAreas.js` | `practiceAreasContent` | Draft practice-area titles, plain-language descriptions, icon names, per-card status, and explicit approval notes. No verified specialization or outcome claims. |
 | `src/data/attorneys.js` | `attorneyProfilesContent` | Attorney section copy, section and per-profile publication status, centralized portrait/image metadata, expertise, qualifications, links, and explicit draft/approval notes. No invented names, credentials, experience, awards, or contact details. |
 | `src/data/popularCases.js` | `popularCasesContent` | Popular Cases section copy, section and per-case publication status, confidentiality/approval notes, centralized image metadata, and optional case fields. No invented cases, clients, courts, case numbers, dates, outcomes, settlements, or achievements. |
@@ -131,11 +131,12 @@ Content is intentionally centralized so approved copy, contact details, and a re
 - Active state follows `window.location.hash` and uses `aria-current="location"`.
 - The menu closes on Escape, overlay click, close button, link selection, or resize to desktop width.
 
-## 6. Hero and About asset strategy
+## 6. Hero, About, and Why Choose Us asset strategy
 
 - No suitable lawyer portrait exists in `public/assets/images`.
 - `heroContent.visual.image` and `aboutContent.visual.image` are `null`, so both sections render graceful token-based placeholders with Lucide `Scale` icons.
 - When an approved local image is supplied, set the matching `visual.image` to its real path and update `alt`/`imagePosition`. Existing `<img>` branches use `object-fit: cover` and aspect-ratio frames.
+- Why Choose Us uses the three exact user-supplied Webflow CDN PNG URLs at source level; each icon is decorative with empty alt text, and a Lucide fallback renders if the remote image fails. No local icon asset path is invented.
 
 ## 7. Attorney asset strategy
 

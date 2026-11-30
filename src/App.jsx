@@ -22,8 +22,8 @@ function App() {
       <Navbar />
       <main id="main-content">
         <Hero />
-        <About />
         <WhyChooseUs />
+        <About />
         <PracticeAreas />
         <AttorneyProfiles />
         <PopularCases />

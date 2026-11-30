@@ -73,7 +73,7 @@
 3. `WhyChooseUs.jsx` with a responsive 1/2/3-column feature grid, staggered Motion cards, Lucide icons, and non-misleading service-value copy.
 4. Shared `createRevealVariants`, `createStaggerVariants`, and `createMediaRevealVariants` helpers in `src/config/motion.js`.
 5. `.ds-about-media` added to `components.css` alongside `.ds-hero-media`.
-6. `App.jsx` integration ordered as Navbar, Hero, About, then Why Choose Us.
+6. `App.jsx` initially integrated Navbar, Hero, About, then Why Choose Us; the current order is Navbar, Hero, Why Choose Us, About, followed by the remaining sections.
 7. Updated architecture, roadmap, and checklist documentation.
 
 **Checkpoint:** About and Why Choose Us were approved before Phase 06.
@@ -364,3 +364,28 @@
 - Three declared local WOFF2 font files are absent; fallback font stacks remain in use and production build warnings persist.
 - No verified deployment domain, canonical URL, raster OG image, licensed fonts, approved content, portraits, case details, testimonials, article URLs, contact details, social URLs, or legal policy destinations were supplied or invented.
 - Final assessment: **PASS WITH LIMITATIONS**.
+
+## Feature Strip Update — Why Choose Us
+
+**Status:** Complete — awaiting explicit approval before further work.
+
+**Implemented**
+
+1. Reused `WhyChooseUs.jsx` and `whyChooseUs.js`; no duplicate feature section was created.
+2. Replaced six generic cards with the exact three requested features: Best Client Support, Awesome Lawyer, and All Solutions.
+3. Used the exact supplied CDN icon URLs after confirming each returns HTTP 200 `image/png` at 34×34 pixels; no local icon path was invented.
+4. Added decorative empty-alt image handling and Lucide fallbacks for runtime image failure.
+5. Converted the section into a compact white feature strip: icon left, text right, no heavy cards, no large shadows, and no unnecessary borders.
+6. Reused existing container, typography, color, spacing, and Motion helpers; no new dependency or CSS token was added.
+7. Moved Why Choose Us directly after Hero and before About in `App.jsx`; all earlier section IDs and anchors remain unchanged.
+
+**Verification performed**
+
+- Source-level responsive review covers mobile stacking and a three-column desktop/tablet layout from 768px upward with `min-w-0`, `gap-8`, and `lg:gap-10`.
+- Source-level accessibility review covers a visually hidden labelled H2, semantic articles, H3 headings, decorative images/icons, reduced-motion Motion helpers, and preserved keyboard flow.
+- `npm run build` succeeded: `dist/index.html` 1.24 kB, `dist/assets/index-D__kAMTM.css` 42.28 kB, `dist/assets/index-HShC869k.js` 432.90 kB; built in 2.01s. Only pre-existing unresolved local font warnings remain.
+
+**Not performed**
+
+- Browser-rendered screenshots, live remote-image loading, hover/focus interaction, and keyboard/screen-reader verification were not executed.
+- The attached reference image could not be visually inspected by the assistant; implementation followed the written reference and supplied asset URLs.

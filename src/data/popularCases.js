@@ -1,8 +1,8 @@
 export const popularCasesContent = {
-  eyebrow: "Popular cases",
-  title: "Case highlights awaiting verified details.",
+  eyebrow: "Popular Cases",
+  title: "Some Popular Cases",
   introduction:
-    "No verified or authorized case information has been supplied. The card below is a clearly marked draft placeholder and is not a real legal case.",
+    "No verified or authorized case information has been supplied. The cards below are clearly marked draft placeholders and are not real legal cases.",
   publicationStatus: "draft",
   approvalNote:
     "All case content is draft pending lawyer approval and explicit authorization for public disclosure. No real case, client identity, court, case number, date, outcome, verdict, settlement amount, or legal achievement is claimed.",
@@ -21,6 +21,9 @@ export const popularCasesContent = {
     caseStatus: "Case status",
     outcome: "Approved outcome",
     pending: "Pending verified details",
+    emptySlotTitle: "Case slot pending approval",
+    emptySlotDescription:
+      "Reserved for an approved, anonymized case. No case is claimed.",
   },
   cases: [
     {

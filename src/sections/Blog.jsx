@@ -30,11 +30,8 @@ function Blog() {
   const hasDraft =
     blogContent.publicationStatus === "draft" ||
     articles.some((article) => article.status === "draft")
-  const isSingleArticle = articles.length === 1
-  const gridClassName = isSingleArticle
-    ? "mx-auto mt-12 w-full max-w-md"
-    : "mt-12 grid auto-rows-fr gap-6 md:grid-cols-2 xl:grid-cols-3"
   const ctaUrl = cta ? getValidUrl(cta.href) : null
+  const emptySlotCount = Math.max(0, 2 - articles.length)
 
   const articleVariants = {
     ...revealVariants,
@@ -74,30 +71,40 @@ function Blog() {
       </p>
 
       <div className="ds-container min-w-0">
-        <motion.div
-          className="mx-auto max-w-2xl text-center"
-          initial="hidden"
-          variants={revealVariants}
-          viewport={{ amount: 0.2, once: true }}
-          whileInView="visible"
-        >
-          <p className="ds-eyebrow">{blogContent.eyebrow}</p>
-          <h2 className="ds-h2 mt-4" id="blog-title">
-            {blogContent.title}
-          </h2>
-          <p className="ds-body mx-auto mt-5">{blogContent.introduction}</p>
-          {hasDraft && (
-            <p className="ds-caption mt-3 text-gold-ink" id="blog-draft-note">
-              {blogContent.publicationNote}
-            </p>
-          )}
-        </motion.div>
-
-        {articles.length > 0 ? (
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16">
           <motion.div
-            className={gridClassName}
+            className="min-w-0"
             initial="hidden"
-            variants={isSingleArticle ? revealVariants : staggerVariants}
+            variants={revealVariants}
+            viewport={{ amount: 0.2, once: true }}
+            whileInView="visible"
+          >
+            <p className="ds-eyebrow">{blogContent.eyebrow}</p>
+            <h2 className="ds-h2 mt-4" id="blog-title">
+              {blogContent.title}
+            </h2>
+            <p className="ds-body mt-5">{blogContent.introduction}</p>
+            {hasDraft && (
+              <p className="ds-caption mt-3 text-gold-ink" id="blog-draft-note">
+                {blogContent.publicationNote}
+              </p>
+            )}
+
+            {cta && ctaUrl && (
+              <div className="mt-8">
+                <a className="ds-button ds-button--primary" href={ctaUrl}>
+                  {cta.label}
+                  <ArrowRight size={18} aria-hidden="true" />
+                </a>
+                {cta.note && <p className="sr-only">{cta.note}</p>}
+              </div>
+            )}
+          </motion.div>
+
+          <motion.div
+            className="grid min-w-0 gap-6 sm:grid-cols-2"
+            initial="hidden"
+            variants={staggerVariants}
             viewport={{ amount: 0.15, once: true }}
             whileInView="visible"
           >
@@ -120,7 +127,7 @@ function Blog() {
               return (
                 <motion.article
                   aria-labelledby={titleId}
-                  className="ds-card group h-full"
+                  className="ds-card group h-full min-w-0"
                   key={article.id}
                   variants={articleVariants}
                   whileHover="hover"
@@ -213,34 +220,34 @@ function Blog() {
                 </motion.article>
               )
             })}
-          </motion.div>
-        ) : (
-          <motion.p
-            className="ds-caption mx-auto mt-12 max-w-xl text-center"
-            initial="hidden"
-            variants={revealVariants}
-            viewport={{ amount: 0.2, once: true }}
-            whileInView="visible"
-          >
-            No approved articles are available yet.
-          </motion.p>
-        )}
 
-        {cta && ctaUrl && (
-          <motion.div
-            className="mt-10 text-center"
-            initial="hidden"
-            variants={revealVariants}
-            viewport={{ amount: 0.2, once: true }}
-            whileInView="visible"
-          >
-            <a className="ds-button ds-button--primary" href={ctaUrl}>
-              {cta.label}
-              <ArrowRight size={18} aria-hidden="true" />
-            </a>
-            {cta.note && <p className="sr-only">{cta.note}</p>}
+            {Array.from({ length: emptySlotCount }, (_, index) => {
+              const slotId = `blog-empty-slot-${index + 1}`
+
+              return (
+                <motion.article
+                  aria-labelledby={slotId}
+                  className="ds-card ds-card--soft h-full border-dashed"
+                  key={slotId}
+                  variants={articleVariants}
+                  whileHover="hover"
+                >
+                  <div className="flex h-full flex-col items-center justify-center gap-4 px-8 py-12 text-center">
+                    <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-canvas/90 text-gold-deep shadow-soft ring-1 ring-gold/20">
+                      <BookOpen size={26} strokeWidth={1.4} aria-hidden="true" />
+                    </span>
+                    <h3 className="ds-h3" id={slotId}>
+                      {labels.emptySlotTitle}
+                    </h3>
+                    <p className="ds-caption max-w-xs">
+                      {labels.emptySlotDescription}
+                    </p>
+                  </div>
+                </motion.article>
+              )
+            })}
           </motion.div>
-        )}
+        </div>
       </div>
     </section>
   )

@@ -1,52 +1,39 @@
 export const whyChooseUsContent = {
-  eyebrow: "Why choose us",
-  title: "Steady guidance through complex decisions.",
+  title: "Why choose us",
   introduction:
-    "The points below are general service-value placeholders. They do not claim years of experience, awards, memberships, case outcomes, client counts, or success rates.",
+    "These features are proposed neutral copy and are not verified claims about firm services.",
   features: [
     {
-      id: "client-focused",
-      icon: "MessageCircle",
-      title: "Client-focused consultation",
+      id: "best-client-support",
+      title: "Best Client Support",
       description:
-        "Take time to understand the question before discussing practical next steps.",
+        "Dedicated support to help clients understand their legal options and receive clear guidance throughout the process.",
+      iconUrl:
+        "https://cdn.prod.website-files.com/63e31dc0f3d9035eab1e50ec/63e37ac3575098e714572806_promo-icon-1.png",
+      iconAlt: "",
+      fallbackIcon: "MessageCircle",
     },
     {
-      id: "clear-communication",
-      icon: "BookOpen",
-      title: "Clear legal communication",
+      id: "awesome-lawyer",
+      title: "Awesome Lawyer",
       description:
-        "Explain processes and options in plain language so clients can follow each decision.",
+        "Professional legal guidance with a client-focused approach and attention to every important detail.",
+      iconUrl:
+        "https://cdn.prod.website-files.com/63e31dc0f3d9035eab1e50ec/63e37ac34f1313396f4cdbb6_promo-icon-2.png",
+      iconAlt: "",
+      fallbackIcon: "Scale",
     },
     {
-      id: "careful-preparation",
-      icon: "ClipboardCheck",
-      title: "Careful preparation",
+      id: "all-solutions",
+      title: "All Solutions",
       description:
-        "Organize documents, deadlines, and questions before each meaningful step.",
-    },
-    {
-      id: "confidential-handling",
-      icon: "ShieldCheck",
-      title: "Confidential handling",
-      description:
-        "Treat client information with care and discretion throughout the engagement.",
-    },
-    {
-      id: "practical-guidance",
-      icon: "Compass",
-      title: "Practical guidance",
-      description:
-        "Focus on realistic options and clear next steps rather than guaranteed outcomes.",
-    },
-    {
-      id: "responsive-support",
-      icon: "Handshake",
-      title: "Responsive support",
-      description:
-        "Keep communication predictable and accessible during each stage of the process.",
+        "Explore legal support across different practice areas with clear information and practical guidance.",
+      iconUrl:
+        "https://cdn.prod.website-files.com/63e31dc0f3d9035eab1e50ec/63e37ac398dcc96dc9cc6236_promo-icon-3.png",
+      iconAlt: "",
+      fallbackIcon: "Compass",
     },
   ],
   placeholderNote:
-    "Feature copy contains general service-value placeholders pending approved positioning and verified firm differentiators.",
+    "Feature titles and descriptions are proposed neutral copy pending lawyer review and verified service details.",
 }
