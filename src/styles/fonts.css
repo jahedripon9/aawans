@@ -1,0 +1,32 @@
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src:
+    local("Cormorant Garamond"),
+    local("CormorantGaramond-Regular"),
+    url("/assets/fonts/CormorantGaramond-Variable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src:
+    local("Cormorant Garamond Italic"),
+    local("CormorantGaramond-Italic"),
+    url("/assets/fonts/CormorantGaramond-Italic-Variable.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src:
+    local("Inter"),
+    local("Inter-Regular"),
+    url("/assets/fonts/Inter-Variable.woff2") format("woff2");
+}
